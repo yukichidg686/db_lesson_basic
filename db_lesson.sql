@@ -6,7 +6,7 @@ CREATE TABLE departments(
   name VARCHAR(20) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-  );
+);
 
 
 departmentsテーブル追加の確認
@@ -67,8 +67,8 @@ peopleテーブルの年齢の降順で男性の名前と年齢を取得
 SELECT name, age FROM people WHERE gender = 1 ORDER BY age DESC;
 
 Q6
-peopleテーブルから、名前とメールと年齢のレコードを絞り、
-カラムがdepartment_idが1で且つ、created_atが降順にして表示する。
+peopleテーブルから、名前とメールと年齢のカラムの表示に絞る。
+レコードがdepartment_idが1で且つ、created_atが降順にして表示する。
 
 Q7
 SELECT name FROM people WHERE (gender = 2 AND age BETWEEN 20 AND 29 ) OR (gender = 1 AND age BETWEEN 40 AND 49);
@@ -80,9 +80,11 @@ Q9
 SELECT AVG(age) AS average_age FROM people WHERE gender = 2 AND department_id = 2 GROUP BY age;
 
 Q10
-SELECT people.name, people.department_id, reports.content
- FROM people INNER JOIN reports ON people.person_id = reports.person_id;
+SELECT p.name AS person_name, d.name AS department_name, r.content 
+FROM people p INNER JOIN reports r ON p.person_id = r.person_id INNER JOIN departments d ON p.department_id = d.department_id;
 
 Q11
 SELECT p.name FROM people p LEFT OUTER JOIN reports r USING (person_id) WHERE content IS NULL;
+
+
 
